@@ -1,17 +1,31 @@
-# AI Prompt Optimizer · Reviewing a draft against its inputs
+# AI Prompt Optimizer · Retrieval and offline review of draft prompts
 
-AI Prompt Optimizer is a private Python project in development. It explores how to preserve requirements when rewriting a prompt, retrieve relevant guidance and verify the information carried into the proposed output.
+AI Prompt Optimizer is a private Python application in development. It explores how a prompt can be improved while retaining the user’s requirements and keeping retrieved guidance traceable to its source.
 
-## What I worked on
+## My role
 
-I directed development with Codex and reviewed the decisions that govern how the backend handles sources and draft outputs. The backend supports Markdown ingestion and hybrid retrieval with PostgreSQL full-text search and pgvector. In an offline fixture workflow, the review stage checks that the draft belongs to the expected source and assembly, and validates requirement coverage and citation accounting.
+I directed development with Codex and reviewed the decisions that govern how the backend handles sources, drafts and private data. I approved the boundary for offline review and use fixture evidence to distinguish checks we can reproduce from behavior that still requires a provider evaluation.
 
-## How I checked it
+## From source material to a review result
 
-A targeted local run passed 115 tests across output admission and review. The tests use fixtures to check validation, decision rules and privacy handling. Live model evaluation and production operation are pending.
+```mermaid
+flowchart LR
+    A["Markdown sources"] --> B["Chunks with source links"]
+    B --> C["Full-text and vector retrieval"]
+    C --> D["Prompt assembly with selected guidance"]
+    D --> E["Fixture draft admission"]
+    E --> F["Offline review and validation"]
+    F --> G["Outcome codes and evidence counts"]
+```
 
-A case I can walk through is a draft that looks plausible but cites an ID outside the selected source set. Another is a review result that would expose private draft text through serialization. Both make the boundary between validation and model judgment concrete.
+The Python backend supports Markdown ingestion and hybrid retrieval with PostgreSQL full-text search and pgvector. The offline review coordinator ties fixture output to the source, selected guidance and prompt assembly. It checks linkage before calling a reviewer, then validates the shape of the returned evidence, including requirement coverage, citation accounting and source spans.
 
-## Demo
+The reviewer needs access to private input to do its job. A review outside the private boundary returns an outcome and evidence metadata. One failure found during local review was that dictionary conversion could expose draft text even when the ordinary serialized output was redacted. A regression test verifies the nested draft stays redacted after the fix.
 
-Run the [synthetic workflow demo](README.md) and follow the citation rejection. It uses fictional source IDs and an illustrative validator.
+## What was verified
+
+A focused local run passed 115 tests across output admission and review. Those tests cover the fixture contract and privacy behavior. Provider performance, model judgment and live execution require separate evaluation. The project keeps generation and saving readiness false for this fixture workflow.
+
+## What to try
+
+[Run the synthetic demo](README.md#run-the-examples). The citation check accepts an ID in the selected fictional source set and rejects an unknown ID. The example verifies membership. Whether a passage supports a statement is a separate review question, and the public demo uses no provider or private source data.
