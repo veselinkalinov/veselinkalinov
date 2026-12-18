@@ -1,6 +1,6 @@
 # Applied AI and Python
 
-I build Python tools for machine learning and coding agents. I’m looking for an **AI engineering or Python backend internship** in Bulgaria, Germany or the Netherlands. [Contact me on LinkedIn](https://www.linkedin.com/in/veselinkalinov/)
+I build Python tools for machine learning and coding agents. I’m looking for an **AI engineering or Python backend internships**. [Contact me on LinkedIn](https://www.linkedin.com/in/veselinkalinov/)
 
 ## Selected projects
 
