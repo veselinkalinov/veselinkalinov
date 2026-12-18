@@ -27,3 +27,11 @@ Unknown citation: citation_outside_source_set
 The release example hashes sample article text. The citation example checks ID membership in a selected source set. The project repositories and their local tests cover additional inputs and behavior described in the case studies.
 
 For public application code, see the [WC 2026 Match Outcome Predictor](https://github.com/veselinkalinov/wc2026-predictor) and [PromptVault](https://github.com/veselinkalinov/AIEngineeringRoadmap/tree/main/stage-02-python-software-design/CS50P/Final%20Project/promptvault_cs50p_final_project).
+
+## Compare retrieval methods offline
+
+Run `python retrieval_benchmark.py` from this directory. The script compares token overlap with a blend of token overlap and cosine similarity on hand-built concept vectors. The printed rows show expected and returned IDs.
+
+On five answerable fictional queries, lexical retrieval finds the correct first passage in 4 cases and the hybrid scorer in 5. Both abstain on one unrelated query. Adding an alias connects “signoff” to “approval.” The fixtures and aliases were designed together. The example uses no trained embeddings, PostgreSQL, hosted provider or generated answers.
+
+The citation check accepts a selected billing passage even though it does not support a trial-duration claim. An empty set also passes membership. Required evidence needs a separate coverage and support check.

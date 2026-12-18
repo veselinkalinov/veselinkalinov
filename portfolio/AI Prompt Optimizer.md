@@ -29,3 +29,5 @@ A focused local run passed 115 tests across output admission and review. Those t
 ## What to try
 
 [Run the synthetic demo](README.md#run-the-examples). The citation check accepts an ID in the selected fictional source set and rejects an unknown ID. The example verifies membership. Whether a passage supports a statement is a separate review question, and the public demo uses no provider or private source data.
+
+[Compare retrieval and inspect the negative cases](README.md#compare-retrieval-methods-offline) on a fictional corpus with hand-labeled concepts.

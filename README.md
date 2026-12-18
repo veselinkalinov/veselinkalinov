@@ -23,7 +23,7 @@ These case studies cover two projects in development. The public examples use fi
 - **[Aivolio](https://github.com/veselinkalinov/veselinkalinov/blob/main/portfolio/Aivolio.md)** — I designed a Codex agent harness for a Bulgarian AI publication, with separate roles for research and release review, local hooks and an Obsidian wiki. If the approved text changes, I review it again.
 - **[AI Prompt Optimizer](https://github.com/veselinkalinov/veselinkalinov/blob/main/portfolio/AI%20Prompt%20Optimizer.md)** — I worked with Codex on a Python RAG backend that combines PostgreSQL full-text search and pgvector. I reviewed how it handles private drafts and tested citation checks offline.
 
-[Run both checks offline](https://github.com/veselinkalinov/veselinkalinov/blob/main/portfolio/README.md#run-the-examples) · [Inspect the Python code](https://github.com/veselinkalinov/veselinkalinov/blob/main/portfolio/demo.py)
+[Run both checks offline](https://github.com/veselinkalinov/veselinkalinov/blob/main/portfolio/README.md#run-the-examples) · [Compare retrieval on fictional documents](https://github.com/veselinkalinov/veselinkalinov/blob/main/portfolio/README.md#compare-retrieval-methods-offline)
 
 ## Tools and coursework
 
